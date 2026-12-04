@@ -4,11 +4,11 @@
  * Paste this whole file into Extensions ▸ Apps Script of your Google Sheet,
  * then Deploy ▸ New deployment ▸ Web app (Execute as: Me, Who has access: Anyone).
  * Copy the Web app URL into FORM_ENDPOINT at the top of script.js.
- * Full steps are in README.txt.
+ * Full steps are in README.md (Deployment).
  */
 
 const SHEET_NAME   = 'Enquiries';                  // tab name (created automatically)
-const NOTIFY_EMAIL = 'mathurauniverse@gmail.com';  // gets an email for every enquiry; set to '' to turn off
+const NOTIFY_EMAIL = 'mathuraoneglobal@gmail.com'; // gets an email for every enquiry; set to '' to turn off
 
 const HEADERS = ['Submitted at', 'Form', 'Project', 'Budget', 'Name', 'Phone', 'Email',
                  'Company', 'Message', 'Consent', 'Page', 'Page URL'];

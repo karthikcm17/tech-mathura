@@ -1,38 +1,76 @@
 # Tech Mathura
 
-> Tech Mathura is a website, web application and Android app development company based in Tiruchirappalli (Trichy), Tamil Nadu, India. It is a brand of Mathura One Global and serves startups, small businesses, schools and colleges, clinics, retailers, NGOs and enterprises across India and worldwide.
+> Tech Mathura is a website, web application and mobile app (Android and iOS) development company based in Tiruchirappalli (Trichy), Tamil Nadu, India. It builds digital products for startups, small businesses, institutions and enterprises worldwide, working remotely across time zones. Tech Mathura is a brand of Mathura One Global.
 
-- Location: Tiruchirappalli (Trichy), Tamil Nadu, India; works with clients remotely across India and abroad
-- Contact: mathurauniverse@gmail.com · +91 78716 55111 (phone and WhatsApp)
-- Pricing: free discovery call, then a fixed, itemised quote before work begins
+## Key facts
+
+- Website: https://tech.mathuraone.com
+- Headquarters: Tiruchirappalli, Tamil Nadu, India
+- Serves: clients worldwide (India, United States, United Kingdom, Middle East, Australia, Canada, Singapore and elsewhere), fully remote
+- Contact: tech@mathuraone.com · +91 78716 55111 (phone and WhatsApp)
+- How projects start: free discovery call, then a written scope and a fixed, itemised quote
 - Ownership: clients own 100% of the code, designs, domain, app listing and data
+- Working style: one point of contact, weekly demo links, calls scheduled in the client's working hours
 
 ## Services
 
 - [Website development](https://tech.mathuraone.com/services.html#websites): business, corporate and personal websites; landing pages; SEO-ready, mobile-first builds (Next.js, React, WordPress)
 - [Web applications](https://tech.mathuraone.com/services.html#webapps): portals, dashboards, CRM, ERP and SaaS platforms (React, Angular, Node.js, Django, Laravel, PostgreSQL)
-- [Android app development](https://tech.mathuraone.com/android.html): native Kotlin + Jetpack Compose or Flutter apps that run on budget phones; Google Play publishing
+- [Android app development](https://tech.mathuraone.com/android.html): native Kotlin + Jetpack Compose or Flutter apps that run well on budget phones; Google Play publishing
 - [iOS and cross-platform apps](https://tech.mathuraone.com/services.html#ios): Flutter, React Native and Swift; App Store submission
-- [E-commerce](https://tech.mathuraone.com/services.html#ecommerce): Shopify, WooCommerce or custom stores with UPI, cards and COD (Razorpay)
+- [E-commerce](https://tech.mathuraone.com/services.html#ecommerce): Shopify, WooCommerce or custom stores with online payments
 - [UI/UX design](https://tech.mathuraone.com/services.html#uiux): research, wireframes, Figma prototypes and design systems
-- [AI integration and automation](https://tech.mathuraone.com/services.html#ai): website and WhatsApp chatbots, document Q&A, workflow automation (OpenAI, Gemini, LangChain)
+- [AI integration and automation](https://tech.mathuraone.com/services.html#ai): website and WhatsApp chatbots, document Q&A, workflow automation
 - [Maintenance, hosting and SEO](https://tech.mathuraone.com/services.html#support): cloud hosting, security updates, backups, monitoring and SEO
+
+## Industries
+
+Schools and colleges, clinics and hospitals, retail and D2C brands, restaurants and cafés, real estate, coaching and edtech, startups, NGOs and communities. Details: https://tech.mathuraone.com/work.html#industries
+
+## Work (live projects built by the team)
+
+- [Mathura Overseas](https://mathuraoverseas.com): MBBS-abroad admissions platform with university pages, a college matcher, a NEET news section and an AI admissions assistant
+- [FestiQ](https://festiq-events.netlify.app/): event discovery and ticket-booking platform with QR tickets, organiser analytics and an admin panel (React, Node.js, MongoDB)
+- [Tech Mathura website](https://tech.mathuraone.com/): interactive 3D (Three.js/WebGL) company website with a step-by-step enquiry flow
 
 ## How projects run
 
-Discover (free call, scope, fixed quote) → Design (Figma screens for approval) → Develop (weekly sprints and demos) → Test (real devices, speed, security) → Launch (web hosting, Google Play) → Grow (maintenance, SEO, new features).
+Discover (free call, scope, fixed quote) → Design (Figma screens for approval) → Develop (weekly sprints and demos) → Test (real devices, speed, security) → Launch (web hosting, Google Play, App Store) → Grow (maintenance, SEO, new features).
+
+## Frequently asked questions
+
+- **How much does a website or Android app cost?** It depends on the features, number of screens and integrations you need. A simple business website costs far less than a custom web application or Android app. After a free discovery call we send a fixed, itemised quote so you know the full cost before we begin.
+- **Do you work with small businesses and individuals?** Yes. We build for everyone, from local shops, clinics and tutors to startups, institutions and enterprises. We suggest the right scope for your budget and can grow your product step by step.
+- **Do you work with clients outside India?** Yes. We work with startups and businesses worldwide over video calls, email and WhatsApp, schedule meetings in your working hours and share a live demo link every week.
+- **Can you build both a website and an Android app?** Yes. Many clients start with both. We share one backend between your website and app, so data stays in sync and costs stay lower.
+- **Will I own the source code?** Yes. You own 100% of the code, designs, domain, app listing and data. Everything is handed over with documentation.
+- **Do you provide support after launch?** Yes. Our maintenance plans cover hosting, security updates, backups, monitoring, bug fixes, SEO and new features.
+- **Do you also handle hosting, domains and email?** Yes. We set up reliable cloud hosting, domains, SSL and business email, and can manage them for you under a maintenance plan.
+- **How long does a project take?** A starter website typically takes a few weeks; web apps and Android apps take longer depending on features. Every quote includes a clear, week-by-week timeline.
+- **Can you redesign or improve my existing website or app?** Yes. We audit what you have, then redesign, speed up, fix or extend it, in its current technology or by migrating to a better one.
+- **Can you work with our existing team or designer?** Yes. We can build from your designer’s files, work alongside your in-house developers, or take over an existing project with a clear handover.
+- **Do you sign an NDA?** Yes. We’re happy to sign an NDA before you share your idea, and all project information stays confidential.
+- **How much does an Android app cost?** It depends on the number of screens, features and integrations such as payments, maps or chat. After a free discovery call we send a fixed, itemised quote, so you know the full cost before work begins.
+- **Native Android or Flutter: which should I choose?** Native (Kotlin + Jetpack Compose) gives the best performance and the deepest Android integration. Flutter lets you launch on Android and iPhone from one codebase at a lower cost. We recommend the right option after understanding your users and budget.
+- **Will my app work on low-cost phones and slow networks?** Yes. We keep the app size small, test on entry-level devices and build offline-first features, so the app stays fast for every user.
+- **Can my app support Tamil, Hindi and other languages?** Yes. We build apps ready for multiple languages, including Tamil, Hindi and English, so every user feels at home.
+- **Will you publish my app on Google Play?** Yes. We guide your developer account setup and handle the store listing, screenshots, policy compliance, release and future updates.
+- **Can you add AI features to my app?** Yes. We add chat assistants, smart search, document reading and recommendations using trusted AI services, designed so your users’ data stays protected.
+- **Which technology is best for my project?** There is no single best stack. We recommend one after understanding your goals, users, budget and growth plans, and explain the reasons in plain language.
+- **Will my website or app be fast and secure?** Yes. Every build ships with HTTPS, secure logins, regular backups and speed checks on real phones, so it stays quick and safe as you grow.
+- **Will I be locked into one vendor?** No. We use popular, well-documented technologies and you own 100% of the code, so you are free to host it anywhere and work with any developer.
+- **How quickly will you reply?** Within one working day, usually much sooner. For urgent requests, message us on WhatsApp.
+- **What should I prepare before the call?** Just your idea, who it’s for and any examples you like. A rough budget range and timeline help us suggest the right scope.
+- **Is the first consultation really free?** Yes. The discovery call, written scope and fixed quote are free, with no obligation.
+- **How will we stay in touch during the project?** You get one point of contact, a shared project board and a demo link every week, on the channel you prefer: WhatsApp, email, Google Meet or Zoom.
 
 ## Pages
 
-- [Home](https://tech.mathuraone.com/): overview, services, process, technologies, products, FAQ
-- [About](https://tech.mathuraone.com/about.html): story, mission, values, who we serve
+- [Home](https://tech.mathuraone.com/)
+- [About](https://tech.mathuraone.com/about.html): story, mission, values, where we work
 - [Services](https://tech.mathuraone.com/services.html): all eight services, packages, FAQ
-- [Android Apps](https://tech.mathuraone.com/android.html): native Kotlin and Flutter Android apps, how we build them, Android FAQ
-- [Technologies](https://tech.mathuraone.com/technologies.html): full technology stack, how we choose a stack, popular combinations
+- [Our Work](https://tech.mathuraone.com/work.html): live projects and solutions by industry
+- [Android Apps](https://tech.mathuraone.com/android.html): native Kotlin and Flutter Android apps
+- [Technologies](https://tech.mathuraone.com/technologies.html): technology stack and how we choose it
 - [Contact](https://tech.mathuraone.com/contact.html): enquiry form, phone, WhatsApp and email
-- [Privacy Policy](https://tech.mathuraone.com/privacy.html): data practices under India's DPDP Act, 2023
-
-## Products built and run by the team
-
-- [FestiQ](https://festiq-events.netlify.app/): event discovery and booking platform
-- [Mathura Overseas](https://mathuraoverseas.com): MBBS-abroad admissions platform
+- [Privacy Policy](https://tech.mathuraone.com/privacy.html)

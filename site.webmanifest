@@ -1,0 +1,15 @@
+{
+  "name": "Tech Mathura",
+  "short_name": "Tech Mathura",
+  "description": "Website, web app and mobile app development for startups and businesses worldwide.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "lang": "en",
+  "background_color": "#0C1D4E",
+  "theme_color": "#0C1D4E",
+  "icons": [
+    { "src": "/assets/favicon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

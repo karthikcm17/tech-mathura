@@ -14,7 +14,10 @@
 
   /* ---- Google Sheets: paste your Apps Script Web App URL between the quotes ----
      It looks like https://script.google.com/macros/s/XXXXXXXX/exec  (see README, step-by-step) */
-  var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwRx_qkfiChi1zdLDxTKNVGlHsUmQDzYhwgaFEYQOLCAmgC3v9BqOOVSib1U9u9ZP5F/exec';
+  var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzn1S4HRqiiAb-C6h-V0rSK0oIShYEEnqRX6wiyk7dy4vYrOQdduV1Um3xPHKwFyZMuuA/exec';
+
+  // Phone: 10-15 digits, only digits, spaces, +, -, ( ) allowed (Indian 10-digit or with country code)
+  var validPhone = function (v) { var d = v.replace(/\D/g, ''); return /^[\d\s+()-]+$/.test(v) && d.length >= 10 && d.length <= 15; };
 
   var root = document.documentElement;
   var isDesk = function () { return window.innerWidth > 1024; };
@@ -343,16 +346,20 @@
         });
       });
       var setErr = function (inp, msg) { var w = inp.closest('.fx'); if (!w) return; w.classList.toggle('err', !!msg); var e = w.querySelector('.fx-err'); if (e) e.textContent = msg || ''; };
-      form.querySelectorAll('.fx input').forEach(function (inp) { inp.addEventListener('input', function () { setErr(inp, ''); }); });
+      form.querySelectorAll('.fx input,.fx textarea').forEach(function (inp) { inp.addEventListener('input', function () { setErr(inp, ''); }); });
+      var cons = form.querySelector('input[name=consent]'), consErr = form.querySelector('[data-err=consent]');
+      if (cons && consErr) cons.addEventListener('change', function () { consErr.textContent = ''; });
       var check = function (n) {
         var step = steps[n - 1], bad = null;
         if (step.querySelector('[data-choice=project]') && !form.querySelector('input[name=project]').value) {
           form.querySelector('[data-err=project]').textContent = 'Please choose at least one option.'; return step.querySelector('.opt');
         }
-        step.querySelectorAll('.fx input').forEach(function (inp) {
+        var other = /Something else/.test(form.querySelector('input[name=project]').value);
+        step.querySelectorAll('.fx input,.fx textarea').forEach(function (inp) {
           var v = inp.value.trim(), msg = '';
           if (inp.required && v.length < 2) msg = 'This field is required.';
-          else if (inp.type === 'tel' && v && v.replace(/\D/g, '').length < 10) msg = 'Enter a valid 10-digit phone number.';
+          else if (inp.type === 'tel' && v && !validPhone(v)) msg = 'Enter a valid phone number (10 digits, or with country code).';
+          else if (inp.name === 'message' && other && v.length < 5) msg = 'You chose “Something else”. Please tell us briefly what you need.';
           else if (inp.type === 'email' && v && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) msg = 'Enter a valid email address.';
           setErr(inp, msg); if (msg && !bad) bad = inp;
         });
@@ -409,14 +416,17 @@
         }
         form.querySelectorAll('.fl input[required]').forEach(function (inp) {
           var v = inp.value.trim(), ok = v.length > 1;
-          if (inp.type === 'tel') ok = v.replace(/\D/g, '').length >= 10;
+          if (inp.type === 'tel') ok = validPhone(v);
           inp.closest('.fl').classList.toggle('err', !ok);
           if (!ok && !bad) bad = inp;
         });
         var em = form.querySelector('input[type=email]');
-        if (em && em.value.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())) { em.closest('.fl').classList.add('err'); bad = bad || em; }
+        if (em && em.value.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())) { (em.closest('.fl') || em.closest('.fx')).classList.add('err'); bad = bad || em; }
         var ok = form.querySelector('input[name=consent]');
-        if (ok && !ok.checked) { ok.closest('.ef-ok').classList.add('err'); bad = bad || ok; }
+        if (ok && !ok.checked) {
+          ok.closest('.ef-ok').classList.add('err'); bad = bad || ok;
+          var ce = form.querySelector('[data-err=consent]'); if (ce) ce.textContent = 'Please tick the box to agree to the Privacy Policy, so we can contact you.';
+        }
         if (bad) { bad.focus(); return; }
         var btn = form.querySelector('[type=submit]'); if (btn) { btn.disabled = true; btn.classList.add('loading'); }
         var done = function () { form.hidden = true; var ok = form.parentElement.querySelector('[data-sent]'); if (ok) { ok.hidden = false; ok.scrollIntoView({ behavior: 'smooth', block: 'center' }); } };
@@ -469,5 +479,22 @@
     });
     tick(); setTimeout(tick, 400);
   }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+/* =========================================================
+   Contact page: prefill the step-by-step enquiry from links like
+   contact.html?project=Website&msg=...#form  (used by the Work page)
+   ========================================================= */
+(function () {
+  'use strict';
+  function prefillContact(form) {
+    var q = new URLSearchParams(location.search); if (!q.has('project') && !q.has('msg')) return;
+    (q.get('project') || '').split(',').forEach(function (v) {
+      var b = form.querySelector('.opt[data-val="' + v.trim() + '"]'); if (b && !b.classList.contains('sel')) b.click();
+    });
+    var msg = form.querySelector('textarea[name=message]'); if (msg && q.get('msg')) msg.value = q.get('msg').slice(0, 2000);
+  }
+  function start() { document.querySelectorAll('form[data-wizard]').forEach(prefillContact); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

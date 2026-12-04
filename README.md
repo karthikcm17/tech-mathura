@@ -23,6 +23,7 @@ This repository contains the full source of the company website: a fast, static,
 | `services.html` | Eight services, packages, service FAQ |
 | `android.html` | Android app development: features, native vs cross-platform, process, FAQ |
 | `technologies.html` | Full technology stack, how we choose a stack, popular combinations |
+| `work.html` | Our work: live case studies, solutions by industry, why work with us, quick enquiry |
 | `contact.html` | Contact details, full project enquiry form, next steps |
 | `privacy.html` | Privacy Policy and Disclaimer, aligned with India's DPDP Act, 2023 |
 
@@ -54,6 +55,7 @@ This repository contains the full source of the company website: a fast, static,
 ├── index.html
 ├── about.html
 ├── services.html
+├── work.html              # Our work: case studies and industry solutions
 ├── contact.html
 ├── privacy.html
 ├── style.css              # All styles and responsive layouts
@@ -72,6 +74,7 @@ This repository contains the full source of the company website: a fast, static,
 ├── sitemap.xml
 ├── robots.txt
 ├── llms.txt               # Plain-language summary for AI assistants
+├── site.webmanifest       # App name, icons and colours for phones
 └── CNAME
 ```
 
@@ -80,8 +83,8 @@ This repository contains the full source of the company website: a fast, static,
 No build step or dependencies are needed.
 
 ```bash
-git clone https://github.com/karthikcm17/<repository-name>.git
-cd <repository-name>
+git clone https://github.com/karthikcm17/tech-mathura.git
+cd tech-mathura
 python -m http.server 8000
 ```
 
@@ -89,11 +92,17 @@ Then open [http://localhost:8000](http://localhost:8000).
 
 ## Deployment
 
-The site is deployed with **GitHub Pages** from the `main` branch. The `CNAME` file maps it to `tech.mathuraone.com`.
+The site is deployed with **GitHub Pages** from the `master` branch. The `CNAME` file maps it to `tech.mathuraone.com`.
+
+- **Domain:** `mathuraone.com`, registered with Cloudflare Registrar; DNS is managed in Cloudflare.
+- **DNS:** `tech` CNAME → `karthikcm17.github.io` (DNS only, grey cloud) so GitHub can issue the HTTPS certificate.
+- **Root domain:** `mathuraone.com` and `www.mathuraone.com` temporarily redirect (302) to `tech.mathuraone.com` with a Cloudflare Redirect Rule.
+- **Email:** `tech@mathuraone.com` is forwarded to the team inbox with Cloudflare Email Routing.
+- **Enquiry forms:** submitted to the Google Apps Script web app in `FORM_ENDPOINT` (`script.js`). The backend code is in `google-apps-script.gs`; new enquiries are emailed to the address in `NOTIFY_EMAIL`.
 
 ## Contact
 
-- **Email:** [mathurauniverse@gmail.com](mailto:mathurauniverse@gmail.com)
+- **Email:** [tech@mathuraone.com](mailto:tech@mathuraone.com)
 - **Phone / WhatsApp:** [+91 78716 55111](https://wa.me/917871655111)
 - **Location:** Tiruchirappalli, Tamil Nadu, India
 
