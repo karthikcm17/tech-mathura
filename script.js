@@ -156,7 +156,8 @@
     try {
       if (!T || !canvas) throw new Error('three.js missing');
       var mob = !isDesk();
-      var renderer = new T.WebGLRenderer({ canvas: canvas, alpha: true, antialias: false, powerPreference: 'high-performance' });
+      // phones: ask for the battery-friendly GPU mode; laptops keep full power
+      var renderer = new T.WebGLRenderer({ canvas: canvas, alpha: true, antialias: false, powerPreference: mob ? 'low-power' : 'high-performance' });
       var scene = new T.Scene(), cam = new T.PerspectiveCamera(35, 1, .1, 100); cam.position.z = 7.5;
       var cores = navigator.hardwareConcurrency || 4;
       var N = mob ? (cores >= 6 ? 9000 : 5500) : 18000;
@@ -225,13 +226,77 @@
         renderer.render(scene, cam);
       })();
     } catch (err) {
-      var fb = document.getElementById('fb'); if (fb) fb.hidden = false;
-      if (canvas) canvas.style.display = 'none';
+      noGL();
     }
+  }
+
+  /* show the light CSS dot-orb instead of the 3D scene */
+  function noGL() {
+    var fb = document.getElementById('fb'), canvas = document.getElementById('tm-gl');
+    root.classList.add('no3d');                           // CSS closes the gaps kept for the 3D shape on phones
+    if (fb) fb.hidden = false;
+    if (canvas) canvas.style.display = 'none';
+  }
+
+  /* ---------------- load the 3D scene only when it is worth it ----------------
+     three.min.js is 608 KB (153 KB compressed). Loading it with a normal <script> tag
+     made every page wait for it before it could respond to taps, which hurts Google's
+     Core Web Vitals (INP / TBT) on budget Android phones. Now:
+       1. the page loads and becomes usable first (no Three.js in the HTML),
+       2. once the browser is idle, script.js adds three.min.js itself,
+       3. the particles fade in from the dust cloud (uIntro), so the late start looks intentional.
+     Skipped completely (light CSS orb instead) on the privacy and 404 pages, when the visitor
+     asks for reduced motion or Data Saver, and on low-end phones. */
+  function want3D() {
+    var page = document.body.getAttribute('data-page');
+    if (page === 'privacy' || page === '404') return false;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    var con = navigator.connection;
+    if (con && (con.saveData || /(^|-)2g$/.test(con.effectiveType || ''))) return false;
+    if (!isDesk()) {
+      var cores = navigator.hardwareConcurrency || 4, memory = navigator.deviceMemory || 4;
+      if (cores <= 4 || memory <= 2) return false;
+    }
+    return true;
+  }
+  function load3D() {
+    if (!want3D()) { noGL(); return; }
+    var go = function () {
+      if (window.THREE) { initGL(); return; }
+      var s = document.createElement('script');
+      s.src = 'three.min.js'; s.async = true;
+      s.onload = initGL; s.onerror = noGL;
+      document.head.appendChild(s);
+    };
+    var idle = function () { if (window.requestIdleCallback) window.requestIdleCallback(go, { timeout: 2500 }); else setTimeout(go, 300); };
+    if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
+  }
+
+  /* ---------------- where did this visitor come from? ----------------
+     Saved once per visit (sessionStorage, cleared when the tab closes; no cookies),
+     then sent with every enquiry so the Google Sheet shows which channel brings leads:
+     Google search, Google Business Profile, WhatsApp, LinkedIn, an ad (utm_*) or direct. */
+  function visitSource() {
+    var KEY = 'tm-src', saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (saved) return saved;
+    var q = new URLSearchParams(location.search), ref = document.referrer || '', host = '';
+    try { host = ref ? new URL(ref).hostname : ''; } catch (e) {}
+    if (host === location.hostname) host = '';             // moving between our own pages is not a source
+    var utm = ['utm_source', 'utm_medium', 'utm_campaign'].map(function (k) { return q.get(k) ? k.slice(4) + '=' + q.get(k) : ''; }).filter(Boolean).join(' · ');
+    var source = q.get('utm_source') ? 'Campaign: ' + q.get('utm_source')
+      : /google\./.test(host) ? 'Google' : /bing\.|duckduckgo|yahoo\./.test(host) ? 'Other search engine'
+      : /chatgpt|openai|perplexity|claude\.ai|gemini/.test(host) ? 'AI assistant'
+      : /linkedin|lnkd/.test(host) ? 'LinkedIn' : /facebook|instagram|fb\.|t\.co|twitter|x\.com/.test(host) ? 'Social media'
+      : /whatsapp|wa\.me/.test(host) ? 'WhatsApp' : host ? 'Website: ' + host : 'Direct / unknown';
+    saved = { source: source, referrer: host ? ref.slice(0, 300) : '', landing: location.pathname, utm: utm };
+    try { sessionStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+    return saved;
   }
 
   /* ---------------- UI wiring ---------------- */
   function wire() {
+    visitSource();                                         // remember the first page of this visit
     root.classList.add('js');
 
     // tabs (tech stack)
@@ -355,11 +420,13 @@
           form.querySelector('[data-err=project]').textContent = 'Please choose at least one option.'; return step.querySelector('.opt');
         }
         var other = /Something else/.test(form.querySelector('input[name=project]').value);
+        var audit = /Free website audit/.test(form.querySelector('input[name=project]').value);
         step.querySelectorAll('.fx input,.fx textarea').forEach(function (inp) {
           var v = inp.value.trim(), msg = '';
           if (inp.required && v.length < 2) msg = 'This field is required.';
           else if (inp.type === 'tel' && v && !validPhone(v)) msg = 'Enter a valid phone number (10 digits, or with country code).';
           else if (inp.name === 'message' && other && v.length < 5) msg = 'You chose “Something else”. Please tell us briefly what you need.';
+          else if (inp.name === 'message' && audit && !/[a-z0-9-]+\.[a-z]{2,}/i.test(v)) msg = 'For the free audit, please paste your current website link (for example, yourbusiness.com).';
           else if (inp.type === 'email' && v && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) msg = 'Enter a valid email address.';
           setErr(inp, msg); if (msg && !bad) bad = inp;
         });
@@ -439,6 +506,11 @@
         if (data.get('consent')) data.set('consent', 'Yes - agreed to Privacy Policy (' + location.origin + '/privacy.html)');
         data.append('page', document.title);
         data.append('pageUrl', location.href);
+        var src = visitSource();
+        data.append('source', src.source);
+        data.append('referrer', src.referrer);
+        data.append('landing', src.landing);
+        data.append('utm', src.utm);
         data.append('submittedAt', new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }));
         fetch(FORM_ENDPOINT, { method: 'POST', body: data, mode: 'no-cors' }).then(done).catch(function () { if (btn) { btn.disabled = false; btn.classList.remove('loading'); } alert('Sorry, we could not send your enquiry. Please message us on WhatsApp: +91 78716 55111'); });
       });
@@ -470,7 +542,7 @@
     wire();
     var firstK = document.querySelector('[' + kAttr() + ']');
     if (firstK) { var v = readK(firstK); cur = { x: v[0], y: v[1], s: v[2], m: v[3] }; tgt = { x: v[0], y: v[1], s: v[2], m: v[3] }; }
-    initGL();
+    load3D();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', function () {
       // only re-measure height when width changes, so the mobile address bar doesn't cause jumps

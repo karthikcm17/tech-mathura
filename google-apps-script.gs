@@ -9,9 +9,14 @@
 
 const SHEET_NAME   = 'Enquiries';                  // tab name (created automatically)
 const NOTIFY_EMAIL = 'mathuraoneglobal@gmail.com'; // gets an email for every enquiry; set to '' to turn off
+const AUTO_REPLY   = true;                         // thank-you email to the visitor when they give an email address
+const REPLY_FROM   = 'Tech Mathura';               // sender name on that email
 
+// New columns are added at the END, so rows saved before this update stay lined up.
+// Status is for you: type New / Replied / Quote sent / Won / Lost as each lead moves on.
 const HEADERS = ['Submitted at', 'Form', 'Project', 'Budget', 'Name', 'Phone', 'Email',
-                 'Company', 'Message', 'Consent', 'Page', 'Page URL'];
+                 'Company', 'Message', 'Consent', 'Page', 'Page URL',
+                 'Source', 'Referrer', 'Landing page', 'UTM', 'Status'];
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -23,9 +28,14 @@ function doPost(e) {
     const sheet = getSheet_();
     const row = [
       p.submittedAt || new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
-      p.form, p.project, p.budget, p.name, p.phone, p.email, p.company, p.message, p.consent, p.page, p.pageUrl
+      p.form, p.project, p.budget, p.name, p.phone, p.email, p.company, p.message, p.consent, p.page, p.pageUrl,
+      p.source, p.referrer, p.landing, p.utm, 'New'
     ].map(clean_);
     sheet.appendRow(row);
+
+    if (AUTO_REPLY && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email || '')) {
+      try { autoReply_(p); } catch (mailErr) { /* the enquiry is already saved; never fail the form over this */ }
+    }
 
     if (NOTIFY_EMAIL) {
       const body = HEADERS.map((h, i) => h + ': ' + (row[i] || '-')).join('\n');
@@ -60,12 +70,31 @@ function getSheet_() {
   let sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(HEADERS);
-    sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold').setBackground('#1E3A8A').setFontColor('#EEF2FC');
     sheet.setFrozenRows(1);
     sheet.setColumnWidths(1, HEADERS.length, 160);
     sheet.setColumnWidth(9, 360);
+  } else if (sheet.getLastColumn() < HEADERS.length) {
+    // sheet made by the old script: add the new column titles to row 1
+    sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
   }
+  sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold').setBackground('#1E3A8A').setFontColor('#EEF2FC');
   return sheet;
+}
+
+// Short, plain thank-you email so the visitor knows the enquiry arrived and what happens next.
+function autoReply_(p) {
+  const first = String(p.name || '').trim().split(/\s+/)[0] || 'there';
+  const what = p.project ? ' about your ' + String(p.project).toLowerCase() : '';
+  MailApp.sendEmail({
+    to: p.email,
+    name: REPLY_FROM,
+    replyTo: 'tech@mathuraone.com',
+    subject: 'We received your enquiry, ' + first,
+    body: 'Hi ' + first + ',\n\n' +
+      'Thank you for contacting Tech Mathura' + what + '. Your enquiry has reached us, and we will reply within one working day.\n\n' +
+      'If it is urgent, message us on WhatsApp: https://wa.me/917871655111\n\n' +
+      'Tech Mathura\nA Mathura One Global company · Tiruchirappalli, India\nhttps://tech.mathuraone.com'
+  });
 }
 
 // Keep text as text (phone numbers keep their digits) and block spreadsheet-formula injection.

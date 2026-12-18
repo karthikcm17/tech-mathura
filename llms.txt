@@ -15,13 +15,14 @@
 ## Services
 
 - [Website development](https://tech.mathuraone.com/services.html#websites): business, corporate and personal websites; landing pages; SEO-ready, mobile-first builds (Next.js, React, WordPress)
-- [Web applications](https://tech.mathuraone.com/services.html#webapps): portals, dashboards, CRM, ERP and SaaS platforms (React, Angular, Node.js, Django, Laravel, PostgreSQL)
+- [Web applications](https://tech.mathuraone.com/web-app-development.html): portals, dashboards, CRM, ERP and SaaS platforms (React, Angular, Node.js, Django, Laravel, PostgreSQL)
 - [Android app development](https://tech.mathuraone.com/android.html): native Kotlin + Jetpack Compose or Flutter apps that run well on budget phones; Google Play publishing
 - [iOS and cross-platform apps](https://tech.mathuraone.com/services.html#ios): Flutter, React Native and Swift; App Store submission
-- [E-commerce](https://tech.mathuraone.com/services.html#ecommerce): Shopify, WooCommerce or custom stores with online payments
+- [E-commerce](https://tech.mathuraone.com/ecommerce-development.html): Shopify, WooCommerce or custom stores with UPI, cards and COD, GST invoices and shipping
 - [UI/UX design](https://tech.mathuraone.com/services.html#uiux): research, wireframes, Figma prototypes and design systems
-- [AI integration and automation](https://tech.mathuraone.com/services.html#ai): website and WhatsApp chatbots, document Q&A, workflow automation
+- [AI integration and automation](https://tech.mathuraone.com/ai-chatbot-development.html): website and WhatsApp chatbots, document Q&A, workflow automation
 - [Maintenance, hosting and SEO](https://tech.mathuraone.com/services.html#support): cloud hosting, security updates, backups, monitoring and SEO
+- [Website development in Trichy](https://tech.mathuraone.com/website-development-trichy.html) and [app development in Trichy](https://tech.mathuraone.com/app-development-trichy.html): local team in Tiruchirappalli; in-person first meeting for nearby clients; Tamil and English
 
 ## Industries
 
@@ -32,6 +33,7 @@ Schools and colleges, clinics and hospitals, retail and D2C brands, restaurants 
 - [Mathura Overseas](https://mathuraoverseas.com): MBBS-abroad admissions platform with university pages, a college matcher, a NEET news section and an AI admissions assistant
 - [FestiQ](https://festiq-events.netlify.app/): event discovery and ticket-booking platform with QR tickets, organiser analytics and an admin panel (React, Node.js, MongoDB)
 - [Tech Mathura website](https://tech.mathuraone.com/): interactive 3D (Three.js/WebGL) company website with a step-by-step enquiry flow
+- [Thingal: Tamil Calendar](https://calendar.mathuraone.com): offline-first Tamil calendar and Panchangam app for Tamil families worldwide, on the web and Android (in testing on Google Play); its own Panchangam engine with about 2,500 automated accuracy checks, festivals and virathams with reminders, pooja guides, rasi palan, jathagam and porutham; Tamil and English (JavaScript, Capacitor, PWA)
 
 ## How projects run
 
@@ -47,7 +49,7 @@ Discover (free call, scope, fixed quote) → Design (Figma screens for approval)
 - **Do you provide support after launch?** Yes. Our maintenance plans cover hosting, security updates, backups, monitoring, bug fixes, SEO and new features.
 - **Do you also handle hosting, domains and email?** Yes. We set up reliable cloud hosting, domains, SSL and business email, and can manage them for you under a maintenance plan.
 - **How long does a project take?** A starter website typically takes a few weeks; web apps and Android apps take longer depending on features. Every quote includes a clear, week-by-week timeline.
-- **Can you redesign or improve my existing website or app?** Yes. We audit what you have, then redesign, speed up, fix or extend it, in its current technology or by migrating to a better one.
+- **Can you redesign or improve my existing website or app?** Yes, and the first website audit (speed and SEO report) is free. We audit what you have, then redesign, speed up, fix or extend it, in its current technology or by migrating to a better one.
 - **Can you work with our existing team or designer?** Yes. We can build from your designer’s files, work alongside your in-house developers, or take over an existing project with a clear handover.
 - **Do you sign an NDA?** Yes. We’re happy to sign an NDA before you share your idea, and all project information stays confidential.
 - **How much does an Android app cost?** It depends on the number of screens, features and integrations such as payments, maps or chat. After a free discovery call we send a fixed, itemised quote, so you know the full cost before work begins.
@@ -71,6 +73,11 @@ Discover (free call, scope, fixed quote) → Design (Figma screens for approval)
 - [Services](https://tech.mathuraone.com/services.html): all eight services, packages, FAQ
 - [Our Work](https://tech.mathuraone.com/work.html): live projects and solutions by industry
 - [Android Apps](https://tech.mathuraone.com/android.html): native Kotlin and Flutter Android apps
+- [Website development, Trichy](https://tech.mathuraone.com/website-development-trichy.html)
+- [App development, Trichy](https://tech.mathuraone.com/app-development-trichy.html)
+- [E-commerce development](https://tech.mathuraone.com/ecommerce-development.html)
+- [Web app development](https://tech.mathuraone.com/web-app-development.html)
+- [AI and WhatsApp chatbots](https://tech.mathuraone.com/ai-chatbot-development.html)
 - [Technologies](https://tech.mathuraone.com/technologies.html): technology stack and how we choose it
 - [Contact](https://tech.mathuraone.com/contact.html): enquiry form, phone, WhatsApp and email
 - [Privacy Policy](https://tech.mathuraone.com/privacy.html)
