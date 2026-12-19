@@ -253,8 +253,12 @@
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
     var con = navigator.connection;
     if (con && (con.saveData || /(^|-)2g$/.test(con.effectiveType || ''))) return false;
-    if (!isDesk()) {
-      var cores = navigator.hardwareConcurrency || 4, memory = navigator.deviceMemory || 4;
+    // Low-end phone check. Only Chrome-based browsers (most Android phones) report deviceMemory, and there the
+    // core count is reliable too. Safari on iPhone/iPad reports neither the memory nor the real core count
+    // (privacy protection), so it is not judged by them; iPhones are fast enough for the scene.
+    var memory = navigator.deviceMemory;
+    if (!isDesk() && memory !== undefined) {
+      var cores = navigator.hardwareConcurrency || 8;
       if (cores <= 4 || memory <= 2) return false;
     }
     return true;
